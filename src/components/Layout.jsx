@@ -4,6 +4,7 @@ import { cx } from '../lib/utils.js'
 import MusicPlayer from './MusicPlayer.jsx'
 import InstallPrompt from './InstallPrompt.jsx'
 import KurulumBolumu from './KurulumBolumu.jsx'
+import AltBilgi from './AltBilgi.jsx'
 import AndroidYakinda from './AndroidYakinda.jsx'
 import CerezBildirimi from './CerezBildirimi.jsx'
 import GuncellemeBildirimi from './GuncellemeBildirimi.jsx'
@@ -201,7 +202,8 @@ export default function Layout({ children }) {
             </div>
           </div>
         )}
-        <main className={cx('mx-auto w-full max-w-3xl flex-1 px-4', tamEkran ? 'pb-6 pt-4' : 'pb-28 pt-4 lg:pb-10')}>{children}</main>
+        <main className={cx('mx-auto w-full max-w-3xl flex-1 px-4', tamEkran ? 'pb-6 pt-4' : 'pt-4')}>{children}</main>
+        {!tamEkran && <AltBilgi />}
         {!tamEkran && <BottomNav />}
       </div>
       <MusicPlayer />

@@ -11,8 +11,7 @@ import Reklam from '../components/Reklam.jsx'
 import DegerlendirmeIstegi from '../components/DegerlendirmeIstegi.jsx'
 import KocKarti from '../components/KocKarti.jsx'
 import KurulumBolumu from '../components/KurulumBolumu.jsx'
-import AndroidYakinda, { YAYINDA, IOS_YAYINDA, PLAY_ADRESI, APP_STORE_ADRESI } from '../components/AndroidYakinda.jsx'
-import { tanitimiAc } from '../components/Onboarding.jsx'
+import AndroidYakinda from '../components/AndroidYakinda.jsx'
 import {
   DersIkon,
   IconWrong,
@@ -283,31 +282,6 @@ export default function Home() {
           Nasıl hazırlandı?
         </Link>
       </p>
-      <footer className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pb-2 text-[11px] text-ink-400">
-        <button type="button" onClick={tanitimiAc} className="hover:text-brand-600">
-          Nasıl çalışır?
-        </button>
-        <Link to="/hakkinda" className="hover:text-brand-600">
-          Hakkında
-        </Link>
-        <Link to="/gizlilik" className="hover:text-brand-600">
-          Gizlilik
-        </Link>
-        <Link to="/iletisim" className="hover:text-brand-600">
-          İletişim
-        </Link>
-        {YAYINDA && (
-          <a href={PLAY_ADRESI} target="_blank" rel="noreferrer" className="hover:text-brand-600">
-            Android uygulaması
-          </a>
-        )}
-        {IOS_YAYINDA && (
-          <a href={APP_STORE_ADRESI} target="_blank" rel="noreferrer" className="hover:text-brand-600">
-            iPhone uygulaması
-          </a>
-        )}
-        <span>© {new Date().getFullYear()} KPSS Akademi</span>
-      </footer>
     </div>
   )
 }

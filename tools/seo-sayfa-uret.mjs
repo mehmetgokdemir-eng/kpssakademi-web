@@ -1599,7 +1599,7 @@ for (const r of UYGULAMA_ROTALARI) {
 <div id="on-icerik">
 <h1>${esc(r.h1)}</h1>
 ${r.govde}
-<p style="margin-top:22px"><a href="/">KPSS Akademi ana sayfa</a> · <a href="/kpss-konulari">Konular</a> · <a href="/kpss-deneme-sinavi">Denemeler</a></p>
+<p style="margin-top:22px"><a href="/">KPSS Akademi ana sayfa</a> · <a href="/kpss-konulari">Konular</a> · <a href="/kpss-deneme-sinavi">Denemeler</a> · <a href="/hakkinda">Hakkında</a> · <a href="/gizlilik">Gizlilik</a> · <a href="/iletisim">İletişim</a></p>
 <p style="color:#667492;font-size:13px;margin-top:26px">${DIPNOT_METIN}</p>
 </div>
 ${koruyucu(r.yol)}`
