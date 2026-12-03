@@ -1312,7 +1312,7 @@ const DIPNOT_METIN =
   'tarihleri, kılavuzlar ve resmî sonuçlar için <b>osym.gov.tr</b> esas alınmalıdır. ' +
   '<a href="/hakkinda">İçeriğin nasıl hazırlandığı ve sorumluluğun sınırı</a>.'
 
-const onIcerik = `<div id="on-icerik" style="max-width:820px;margin:0 auto;padding:24px 20px 48px;font:16px/1.65 Inter,system-ui,sans-serif">
+const onIcerik = `<div id="on-icerik">
 <h1 style="font-size:28px;letter-spacing:-.02em;margin:0 0 10px">KPSS Akademi — Ücretsiz KPSS Soru Bankası ve Çalışma Uygulaması</h1>
 <p>KPSS Akademi, Genel Yetenek, Genel Kültür, Eğitim Bilimleri ve Alan Bilgisi derslerine
 çalışmak için hazırlanmış ücretsiz bir çalışma uygulamasıdır. Tarayıcıda çalışır, telefona
@@ -1379,15 +1379,38 @@ ${Object.entries(gruplar)
 <a href="${PLAY_ADRESI}" rel="noopener">Android uygulaması</a> ·
 <a href="${APP_STORE_ADRESI}" rel="noopener">iPhone uygulaması</a><br>
 ${DIPNOT_METIN}</p>
-</div>
-<script>
-/* Bu blok ana sayfanın özetidir; arama motoru ve AdSense tarayıcısı içindir.
-   Ama sunucu /dersler, /quiz gibi TÜM yolları da aynı index.html ile
-   karşılıyor. O yollarda React yüklenene kadar ekranda ana sayfa metni
-   duruyordu — kullanıcı "tıkladım ama açılmadı" diye görüyordu.
-   Ana sayfa dışındaki yollarda anında kaldırılıyor. */
-if (location.pathname !== '/') { var _o = document.getElementById('on-icerik'); if (_o) _o.remove() }
-</script>`
+</div>`
+
+/* ── Ön içerik bloğu: ARTIK KULLANICIYA DA GÖRÜNÜYOR ───────────────
+   Eskiden bu blok <div id="root"> İÇİNE konuyordu; React yüklenince
+   React kendi ağacını basıp bloğu siliyordu. Sonuç: arama robotu
+   (ve JavaScript çalıştırmayan moderasyon tarayıcısı) sayfada bir
+   metin görüyor, gerçek ziyaretçi bambaşka bir ekran görüyordu —
+   ölçtüğümüzde robotun gördüğü kelimelerin %80-90'ı kullanıcıda
+   yoktu. Yandex RSYA moderasyon kuralları bunu "клоакинг:
+   kullanıcıya ve arama robotuna farklı içerik" diye sayıyor.
+   Çözüm: blok #root'un DIŞINA, uygulamanın altına konuyor ve orada
+   kalıyor; böylece robot ile ziyaretçi aynı metni görüyor. Yalnızca
+   kullanıcı uygulama içinde BAŞKA bir yola geçerse kaldırılıyor,
+   çünkü o metin artık o sayfaya ait değil. */
+const ON_ICERIK_STILI = `<style>
+#on-icerik{max-width:768px;margin:0 auto;padding:28px 16px 120px;font:16px/1.7 Inter,system-ui,sans-serif;border-top:1px solid #e2e8f0}
+#on-icerik h1{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
+#on-icerik h2{font-size:18px;margin:26px 0 8px}
+#on-icerik a{color:#1d4ed8}
+#on-icerik table{border-collapse:collapse;width:100%}
+.dark #on-icerik{border-top-color:rgba(255,255,255,.12)}
+.dark #on-icerik a{color:#7dafff}
+@media(min-width:1024px){#on-icerik{padding-bottom:56px}}
+@media(max-width:640px){#on-icerik table{display:block;overflow-x:auto}}
+</style>`
+
+/* Blok yalnızca kendi yolundayken duruyor. İlk yüklemede ve uygulama
+   içi gezinmede (history.pushState / geri tuşu) kontrol ediliyor. */
+const koruyucu = (yol) => {
+  const hedef = JSON.stringify(yol.replace(/\/+$/, '') || '/')
+  return `<script>(function(){var h=${hedef};function k(){var y=location.pathname;if(y.length>1&&y.charAt(y.length-1)==='/')y=y.slice(0,-1);if(y!==h){var o=document.getElementById('on-icerik');if(o)o.remove()}}k();var p=history.pushState;history.pushState=function(){p.apply(this,arguments);k()};var r=history.replaceState;history.replaceState=function(){r.apply(this,arguments);k()};addEventListener('popstate',k)})()</script>`
+}
 
 const anaSayfa = join(DIST, 'index.html')
 let html = await readFile(anaSayfa, 'utf8')
@@ -1401,8 +1424,11 @@ if (!html.includes('WebApplication')) {
   html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(uygulamaLd)}</script>\n</head>`)
 }
 if (html.includes('<div id="root"></div>')) {
-  html = html.replace('<div id="root"></div>', `<div id="root">${onIcerik}</div>`)
-  console.log('  ✓ dist/index.html — ön içerik + WebApplication şeması eklendi')
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"></div>\n${ON_ICERIK_STILI}\n${onIcerik}\n${koruyucu('/')}`
+  )
+  console.log('  ✓ dist/index.html — ön içerik (kullanıcıya da görünür) + WebApplication şeması eklendi')
 } else {
   console.log('  ! dist/index.html — <div id="root"></div> bulunamadı, ön içerik eklenmedi')
 }
@@ -1560,16 +1586,17 @@ for (const r of UYGULAMA_ROTALARI) {
   sayfaHtml = sayfaHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${url}" />`)
   sayfaHtml = sayfaHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(r.aciklama)}" />`)
 
-  const koruma = `<script>if(location.pathname.replace(/\\/+$/,'')!=='${r.yol}'){var _o=document.getElementById('on-icerik');if(_o)_o.remove()}</script>`
-  const on = `<div id="on-icerik" style="max-width:820px;margin:0 auto;padding:24px 20px 48px;font:16px/1.65 Inter,system-ui,sans-serif">
-<h1 style="font-size:26px;letter-spacing:-.02em;margin:0 0 10px">${esc(r.h1)}</h1>
+  const on = `${ON_ICERIK_STILI}
+<div id="on-icerik">
+<h1>${esc(r.h1)}</h1>
 ${r.govde}
 <p style="margin-top:22px"><a href="/">KPSS Akademi ana sayfa</a> · <a href="/kpss-konulari">Konular</a> · <a href="/kpss-deneme-sinavi">Denemeler</a></p>
 <p style="color:#667492;font-size:13px;margin-top:26px">${DIPNOT_METIN}</p>
-</div>${koruma}`
+</div>
+${koruyucu(r.yol)}`
 
   if (sayfaHtml.includes('<div id="root"></div>')) {
-    sayfaHtml = sayfaHtml.replace('<div id="root"></div>', `<div id="root">${on}</div>`)
+    sayfaHtml = sayfaHtml.replace('<div id="root"></div>', `<div id="root"></div>\n${on}`)
   }
   const klasor = join(DIST, r.yol.slice(1))
   await mkdir(klasor, { recursive: true })

@@ -6,9 +6,11 @@
   :root {
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
+  /* #root'a height:100% VERİLMİYOR: verilince kutusu ekran boyunda
+     kalıyor, uygulama içeriği taşıyor ve #root'un ALTINA konan
+     tanıtım bölümü uygulamanın üstüne biniyordu. */
   html,
-  body,
-  #root {
+  body {
     height: 100%;
   }
   body {

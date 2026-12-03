@@ -173,7 +173,7 @@ export default function Layout({ children }) {
   const tamEkran = /^\/(quiz\/oyna|deneme\/|oyun\/)/.test(pathname)
 
   return (
-    <div className="flex min-h-full">
+    <div className="flex min-h-screen">
       {!tamEkran && <SideNav />}
       <div className="relative flex min-w-0 flex-1 flex-col">
         {/* İçerik max-w-3xl (768 px) ile ortalandığı için kenar çubuğu ile
