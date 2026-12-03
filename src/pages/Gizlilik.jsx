@@ -18,7 +18,7 @@ export default function Gizlilik() {
           <p>
             Çalışma verileriniz <b>yalnızca kendi tarayıcınızda</b> saklanır. Hesap açmanız gerekmez; çözdüğünüz
             sorular, notlarınız ve deneme sonuçlarınız bize gönderilmez. Site, ücretsiz kalabilmek için
-            <b>Yandex reklam ağı</b> üzerinden reklam gösterebilir.
+            <b>Ezoic</b> üzerinden reklam gösterebilir.
           </p>
         </section>
 
@@ -35,32 +35,46 @@ export default function Gizlilik() {
         <section>
           <h2 className="mb-1 text-base font-bold text-ink-900 dark:text-white">Reklamlar ve çerezler</h2>
           <p>
-            Reklamlar <b>Yandex reklam ağı</b> (Yandex Advertising Network) üzerinden yayınlanır. Yandex ve iş
-            ortakları, size daha alakalı reklam gösterebilmek için çerez ve benzeri teknolojiler kullanabilir;
-            bu kapsamda IP adresiniz, tarayıcı bilgileriniz ve site içindeki gezinme verileriniz Yandex
-            tarafından işlenebilir.
+            Bu site, üçüncü taraf ilgi alanına dayalı reklamcılığın yönetimi de dâhil olmak üzere{' '}
+            <b>Ezoic Inc.</b> hizmetlerini kullanır. Ezoic ve reklam ortakları, reklamları göstermek ve
+            ölçmek için birinci ve üçüncü taraf çerezleriyle benzeri teknolojileri kullanabilir.
           </p>
           <p className="mt-2">
-            Siteye ilk girişinizde bir tercih sorulur. <b>Kişiselleştirmeye izin vermezseniz reklamlar yine
-            gösterilir</b>, yalnızca ilgi alanlarınıza göre hedefleme yapılmaz — bu, reklamların tamamen
-            kapatılması anlamına gelmez.
+            Kişiselleştirilmiş reklam için işlenebilecek veriler: IP adresiniz, işletim sisteminiz ve
+            sürümü, cihaz türünüz, dil tercihiniz, tarayıcı türünüz ve — varsa — şifrelenmiş ya da
+            karma (hash) hâlindeki e-posta adresiniz. Ezoic'in reklam ortakları ayrıca benzersiz
+            tanımlayıcılar, reklam kimlikleri, yaklaşık konum, kullanım, cihaz, trafik, yönlendirme ve
+            etkileşim verileri toplayarak izleyici kümeleri oluşturabilir.
           </p>
           <p className="mt-2">
-            Yandex'in veri kullanımı hakkında ayrıntılı bilgi için{' '}
+            <b>Çerezleri reddetmeniz reklamları kaldırmaz</b>; yalnızca reklamlar kişiselleştirilmemiş
+            olarak gösterilir.
+          </p>
+          <p className="mt-2">
+            Ayrıntılar için{' '}
             <a
-              href="https://yandex.com/legal/confidential/"
+              href="https://g.ezoic.net/privacy/kpssakademi.tr"
               target="_blank"
               rel="noreferrer"
               className="font-semibold text-brand-600"
             >
-              Yandex Gizlilik Politikası
+              bu site için Ezoic gizlilik bildirimi
             </a>
-            'na bakabilir, reklam tercihlerinizi{' '}
-            <a href="https://yandex.ru/tune/adv" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
-              Yandex Reklam Ayarları
-            </a>
-            'ndan yönetebilirsiniz.
+            ,{' '}
+            <a href="https://www.ezoic.com/privacy-policy/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
+              Ezoic Gizlilik Politikası
+            </a>{' '}
+            ve{' '}
+            <a href="https://www.ezoic.com/privacy-policy/advertising-partners/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
+              Ezoic reklam ortakları listesi
+            </a>{' '}
+            sayfalarına bakabilirsiniz.
           </p>
+          {/* Ezoic'in zorunlu veri işleme bildirimini buraya basar.
+              Ezoic panelinde Settings > Privacy > Privacy Policy alanına bu
+              sayfanın adresi girildiğinde otomatik doldurulur. Reddedilmelerin
+              en sık sebebi bu bildirimin sayfada olmamasıdır. */}
+          <span id="ezoic-privacy-policy-embed" />
           <div className="mt-3 rounded-xl bg-ink-100 p-3 dark:bg-white/5">
             <p className="text-xs">
               Mevcut tercihiniz:{' '}

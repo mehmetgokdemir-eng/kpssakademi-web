@@ -60,6 +60,14 @@ const YANDEX_YUKLEYICI = REHBER_BLOK
   ? `<script>window.yaContextCb=window.yaContextCb||[];try{if(location.hostname==='kpssakademi.tr'){var s=document.createElement('script');s.src='https://yandex.ru/ads/system/context.js';s.async=true;document.head.appendChild(s)}}catch(e){}</script>`
   : ''
 
+/* Ezoic entegrasyon betikleri — her sayfanın head'ine, en üste.
+   Gizlilik (CMP) betikleri başlık betiğinden ÖNCE gelmek zorunda. */
+const EZOIC_BETIKLERI = `<script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+<script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+<script async src="https://www.ezojs.com/ezoic/sa.min.js"></script>
+<script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>
+<script src="https://ezoicanalytics.com/analytics.js"></script>`
+
 /* ── Ortak şablon ─────────────────────────────────────────── */
 function sayfa({ yol, baslik, aciklama, h1, icerik, jsonLd, guncelleme }) {
   const url = `${SITE}${yol}`
@@ -68,6 +76,7 @@ function sayfa({ yol, baslik, aciklama, h1, icerik, jsonLd, guncelleme }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${EZOIC_BETIKLERI}
 <title>${esc(baslik)}</title>
 <meta name="description" content="${esc(aciklama)}">
 <link rel="canonical" href="${url}">
@@ -1564,7 +1573,7 @@ const UYGULAMA_ROTALARI = [
     h1: 'Gizlilik Politikası',
     govde: `<p>Çalışma verileriniz <b>yalnızca kendi tarayıcınızda</b> saklanır. Hesap açmanız gerekmez; çözdüğünüz sorular, notlarınız ve deneme sonuçlarınız bize gönderilmez.</p>
 <p><b>Cihazınızda saklananlar:</b> adınız, hedefleriniz, tema tercihiniz, çözüm geçmişiniz, yanlışlarınız, kayıtlı sorularınız, notlarınız, deneme sonuçlarınız ve oyun skorlarınız tarayıcının yerel depolamasında (localStorage) tutulur. Bu veriler cihazınızdan çıkmaz; Ayarlar &gt; Verilerim bölümünden dışa aktarabilir veya tamamen silebilirsiniz.</p>
-<p><b>Reklamlar ve çerezler:</b> site ücretsiz kalabilmek için Yandex reklam ağı üzerinden reklam gösterebilir. Yandex ve iş ortakları çerez ve benzeri teknolojiler kullanabilir; bu kapsamda IP adresiniz, tarayıcı bilgileriniz ve gezinme verileriniz Yandex tarafından işlenebilir. İlk girişte bir tercih sorulur.</p>
+<p><b>Reklamlar ve çerezler:</b> site ücretsiz kalabilmek için <b>Ezoic Inc.</b> hizmetleri üzerinden reklam gösterebilir. Ezoic ve reklam ortakları, reklamları göstermek ve ölçmek için birinci ve üçüncü taraf çerezleriyle benzeri teknolojileri kullanabilir; bu kapsamda IP adresiniz, işletim sisteminiz, cihaz türünüz, dil tercihiniz, tarayıcı türünüz ve gezinme verileriniz işlenebilir. Çerezleri reddetmeniz reklamları kaldırmaz, yalnızca kişiselleştirmeyi durdurur. Ayrıntı: <a href="https://g.ezoic.net/privacy/kpssakademi.tr" rel="noopener">bu site için Ezoic gizlilik bildirimi</a>.</p>
 <p><b>Diğer üçüncü taraflar:</b> yazı tipleri Google Fonts üzerinden yüklenir. Ziyaret istatistikleri için Vercel Web Analytics kullanılır; bu araç çerez kullanmaz ve ziyaretçileri kişisel olarak tanımlamaz.</p>
 <p>Hizmet, sınav hazırlığı yapan yetişkinlere yöneliktir ve çocuklardan bilerek kişisel veri toplamaz. KVKK kapsamındaki talepleriniz için <a href="/iletisim">iletişim</a> sayfasına bakabilirsiniz.</p>`,
   },

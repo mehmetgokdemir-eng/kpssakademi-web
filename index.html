@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Ezoic — gizlilik (CMP) betikleri ÖNCE, sonra başlık betiği.
+         Sıra Ezoic'in şartı; data-cfasync="false" src'den ÖNCE gelmeli.
+         Koşulsuz yükleniyor: Ezoic reklamı yalnızca hesapta kayıtlı alan
+         adında sunar, bu yüzden localhost / önizleme gösterim saydırmaz. -->
+    <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+    <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+    <script async src="https://www.ezojs.com/ezoic/sa.min.js"></script>
+    <script>
+      window.ezstandalone = window.ezstandalone || {}
+      ezstandalone.cmd = ezstandalone.cmd || []
+    </script>
+    <script src="https://ezoicanalytics.com/analytics.js"></script>
     <meta name="theme-color" content="#12141f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <title>KPSS Akademi — Soru Bankası, Bilgi Kartları ve Denemeler</title>

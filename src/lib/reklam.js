@@ -15,11 +15,18 @@
  * her yerleşimin kendi kimliğini kullanması önerilir.
  */
 
+/* ARALIK 2026 — Yandex kimlikleri BOŞALTILDI.
+ * Sebep: Yandex RSYA siteyi dört kez reddetti, bloklar hiç dolmadı ve
+ * ekranda yalnızca boş bir "Reklam" kutusu kalıyordu. Ezoic de başka bir
+ * ağın kodunun sayfada kalmamasını istiyor.
+ * GERİ ALMAK İÇİN: Yandex onay verirse aşağıdaki iki satıra
+ * 'R-A-19980035-1' kimliğini geri yapıştırmak yeterli; başka değişiklik
+ * gerekmiyor (Reklam.jsx ve statik sayfalar bu sabitlere bakıyor). */
 export const REKLAM_BLOKLARI = {
-  anaSayfa: 'R-A-19980035-1', //   ana sayfa alt bölümü
+  anaSayfa: '', //                 (eski: R-A-19980035-1)
   dersListesi: '', //              /dersler — ayrı blok açılınca doldur
   sonuc: '', //                    quiz / deneme sonuç ekranı — ayrı blok
-  rehber: 'R-A-19980035-1', //     statik SEO sayfaları (her sayfa ayrı yükleme)
+  rehber: '', //                   (eski: R-A-19980035-1)
 }
 
 /** Reklam kodu yalnızca canlı sitede + production'da çalışır. */
