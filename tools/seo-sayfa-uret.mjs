@@ -1551,7 +1551,8 @@ const UYGULAMA_ROTALARI = [
 </ul>
 <p>Üyelik gerekmez; ilerlemen yalnızca kendi cihazında saklanır ve istediğin an dışa aktarabilir ya da silebilirsin.</p>
 <p>Site telefonda da uygulama gibi kullanılabilir: tarayıcı menüsünden "Ana ekrana ekle" dediğinde kendi simgesiyle açılır, adres çubuğu olmadan tam ekran çalışır ve internet kesildiğinde de daha önce açtığın soru ve konular açılmaya devam eder. Mağazadan kurmayı tercih edersen aynı içerik <a href="${PLAY_ADRESI}" rel="noopener">Google Play'de Android uygulaması</a> ve <a href="${APP_STORE_ADRESI}" rel="noopener">App Store'da iPhone uygulaması</a> olarak da ücretsiz yayında.</p>
-<p>KPSS Akademi'nin içeriği tek tek elden geçirilerek hazırlanır. Sorular yalnızca cevap anahtarıyla değil, adım adım çözüm açıklamasıyla birlikte verilir; hatalı bulunan sorular kullanıcı bildirimleriyle düzeltilir. Bu yüzden iletişim sayfasındaki soru bildirimi bölümü, uygulamanın en çok işe yarayan parçalarından biridir.</p>
+<p>KPSS Akademi'nin içeriği bu site için özgün olarak hazırlanır ve çok aşamalı bir denetimden geçirilir; hazırlanma yönteminin tamamı bu sayfada anlatılıyor. Sorular yalnızca cevap anahtarıyla değil, adım adım çözüm açıklamasıyla birlikte verilir; hatalı bulunan sorular kullanıcı bildirimleriyle düzeltilir. Bu yüzden iletişim sayfasındaki soru bildirimi bölümü, uygulamanın en çok işe yarayan parçalarından biridir.</p>
+<p>Siteyi <b>Mehmet Gökdemir</b> hazırlıyor ve yayımlıyor; kimin hazırladığı, hangi mesleki birikime dayandığı ve sorumluluğun sınırı sayfanın üst bölümünde anlatılıyor.</p>
 <p>Puan hesaplamaları geçmiş yıl istatistiklerinden türetilmiş tahminlerdir; ÖSYM'nin resmî sonucu farklılık gösterebilir.</p>`,
   },
   {

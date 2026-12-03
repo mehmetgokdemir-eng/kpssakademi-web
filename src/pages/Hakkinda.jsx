@@ -35,6 +35,17 @@ export default function Hakkinda() {
           KPSS Akademi; soru bankası, bilgi kartları, deneme sınavları, coğrafya harita oyunları ve puan hesaplayıcıyı tek
           uygulamada toplayan ücretsiz bir KPSS hazırlık aracıdır.
         </p>
+        <div>
+          <h2 className="mb-1.5 text-base font-bold text-ink-900 dark:text-white">Amacımız</h2>
+          <p>
+            KPSS'ye hazırlanmanın maliyeti her yıl artıyor; kurs ücretleri, yayın paketleri ve uygulama
+            abonelikleri alt alta geldiğinde ciddi bir rakam çıkıyor. KPSS Akademi bu yüzden kuruldu:
+            soru çözmek, konu tekrar etmek ve deneme girmek için gereken her şeyin <b>ücretsiz, üyeliksiz
+            ve reklam kuşatması olmadan</b> tek yerde durması. Hiçbir özellik ödeme ya da ödüllü reklam
+            arkasına konmadı; oyun ekranlarında hiç reklam gösterilmiyor. İlerlemen kendi cihazında
+            kalıyor, bir sunucuya taşınmıyor.
+          </p>
+        </div>
         <p>
           Web sürümü tarayıcıda çalışır, kurulum gerektirmez ve <b>çevrimdışı</b> kullanılabilir. Tarayıcınızın "Ana ekrana
           ekle" seçeneğiyle uygulama gibi kullanabilirsiniz.
@@ -98,6 +109,41 @@ export default function Hakkinda() {
             Bu denetim hata oranını belirgin biçimde düşürür ama <b>sıfıra indirmez</b>. İçerik hiçbir resmî kurumun
             yayını değildir; hazırlanmasında yapay zekâ kullanıldığı için gözden kaçmış yanlış cevap, eksik ya da
             yanıltıcı açıklama bulunması mümkündür.
+          </p>
+        </div>
+        <div>
+          <h2 className="mb-1.5 text-base font-bold text-ink-900 dark:text-white">Siteyi kim hazırlıyor?</h2>
+          <p>
+            KPSS Akademi'yi <b>Mehmet Gökdemir</b> hazırlıyor ve yayımlıyor.
+          </p>
+          <p className="mt-2">
+            Otuz yıllık çalışma hayatının büyük bölümü muhasebe ve mali müşavirlik alanında geçti; en alt
+            kademeden yöneticiliğe kadar hemen her birimde görev aldı. Bugün <b>kendi mali müşavirlik
+            ofisini</b> yürütüyor ve yirmi dört yıldır KDV iadesi işleriyle uğraşıyor: stok kontrolü,
+            yüklenilen KDV listesi hazırlama, iade hesabı ve tasdik raporu yazımı. Bu birikim sitedeki{' '}
+            <b>Maliye, Muhasebe, Hukuk, İktisat, İşletme ve Kamu Yönetimi</b> başlıklarının gözden
+            geçirilmesinde doğrudan işe yarıyor.
+          </p>
+          <p className="mt-2">
+            Aynı zamanda mobil uygulama geliştiriyor; KPSS Akademi'nin web, Android ve iPhone
+            sürümlerinin üçünü de kendisi yazıyor. İçeriğin nasıl hazırlandığı ve hangi denetimlerden
+            geçtiği yukarıdaki bölümde anlatılıyor — bu site bir kurum yayını değil, tek kişinin
+            yürüttüğü bağımsız bir çalışma aracıdır.
+          </p>
+          <p className="mt-2">
+            Soru, görüş ve hata bildirimleri için:{' '}
+            <a className="font-semibold text-brand-600" href="mailto:mehmetgokdemir@gmail.com">
+              mehmetgokdemir@gmail.com
+            </a>
+            {' · '}
+            <a
+              className="font-semibold text-brand-600"
+              href="https://www.linkedin.com/in/mehmetgokdemir-dev"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
           </p>
         </div>
         <div>
