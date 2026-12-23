@@ -18,7 +18,7 @@ export default function Gizlilik() {
           <p>
             Çalışma verileriniz <b>yalnızca kendi tarayıcınızda</b> saklanır. Hesap açmanız gerekmez; çözdüğünüz
             sorular, notlarınız ve deneme sonuçlarınız bize gönderilmez. Site, ücretsiz kalabilmek için
-            <b>Ezoic</b> üzerinden reklam gösterebilir.
+            <b>Google AdSense</b> üzerinden reklam gösterebilir.
           </p>
         </section>
 
@@ -35,46 +35,39 @@ export default function Gizlilik() {
         <section>
           <h2 className="mb-1 text-base font-bold text-ink-900 dark:text-white">Reklamlar ve çerezler</h2>
           <p>
-            Bu site, üçüncü taraf ilgi alanına dayalı reklamcılığın yönetimi de dâhil olmak üzere{' '}
-            <b>Ezoic Inc.</b> hizmetlerini kullanır. Ezoic ve reklam ortakları, reklamları göstermek ve
-            ölçmek için birinci ve üçüncü taraf çerezleriyle benzeri teknolojileri kullanabilir.
+            Bu sitede reklamlar <b>Google AdSense</b> üzerinden yayınlanır. Üçüncü taraf sağlayıcı olarak
+            Google, bu siteye yaptığınız önceki ziyaretlere dayanarak reklam gösterebilmek için çerez
+            kullanır. Google'ın reklam çerezi kullanması, Google ve iş ortaklarının bu siteye ve internetteki
+            diğer sitelere yaptığınız ziyaretlere göre size reklam sunmasına imkân verir.
           </p>
           <p className="mt-2">
-            Kişiselleştirilmiş reklam için işlenebilecek veriler: IP adresiniz, işletim sisteminiz ve
-            sürümü, cihaz türünüz, dil tercihiniz, tarayıcı türünüz ve — varsa — şifrelenmiş ya da
-            karma (hash) hâlindeki e-posta adresiniz. Ezoic'in reklam ortakları ayrıca benzersiz
-            tanımlayıcılar, reklam kimlikleri, yaklaşık konum, kullanım, cihaz, trafik, yönlendirme ve
-            etkileşim verileri toplayarak izleyici kümeleri oluşturabilir.
+            Bu kapsamda IP adresiniz, cihaz ve tarayıcı bilgileriniz, dil tercihiniz ve site içindeki
+            gezinme verileriniz Google tarafından işlenebilir.
           </p>
           <p className="mt-2">
-            <b>Çerezleri reddetmeniz reklamları kaldırmaz</b>; yalnızca reklamlar kişiselleştirilmemiş
-            olarak gösterilir.
+            <b>Kişiselleştirmeyi kapatmanız reklamları kaldırmaz</b>; reklamlar yine gösterilir, yalnızca
+            ilgi alanlarınıza göre hedefleme yapılmaz.
           </p>
           <p className="mt-2">
             Ayrıntılar için{' '}
             <a
-              href="https://g.ezoic.net/privacy/kpssakademi.tr"
+              href="https://policies.google.com/technologies/ads"
               target="_blank"
               rel="noreferrer"
               className="font-semibold text-brand-600"
             >
-              bu site için Ezoic gizlilik bildirimi
-            </a>
-            ,{' '}
-            <a href="https://www.ezoic.com/privacy-policy/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
-              Ezoic Gizlilik Politikası
+              Google'ın reklamcılıkta veri kullanımı
             </a>{' '}
-            ve{' '}
-            <a href="https://www.ezoic.com/privacy-policy/advertising-partners/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
-              Ezoic reklam ortakları listesi
+            sayfasına bakabilir, kişiselleştirilmiş reklamları{' '}
+            <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
+              Google Reklam Merkezi
             </a>{' '}
-            sayfalarına bakabilirsiniz.
+            üzerinden kapatabilirsiniz. Üçüncü taraf satıcıların çerez kullanımını devre dışı bırakmak için{' '}
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600">
+              aboutads.info
+            </a>{' '}
+            adresini kullanabilirsiniz.
           </p>
-          {/* Ezoic'in zorunlu veri işleme bildirimini buraya basar.
-              Ezoic panelinde Settings > Privacy > Privacy Policy alanına bu
-              sayfanın adresi girildiğinde otomatik doldurulur. Reddedilmelerin
-              en sık sebebi bu bildirimin sayfada olmamasıdır. */}
-          <span id="ezoic-privacy-policy-embed" />
           <div className="mt-3 rounded-xl bg-ink-100 p-3 dark:bg-white/5">
             <p className="text-xs">
               Mevcut tercihiniz:{' '}

@@ -1,4 +1,4 @@
-/* Yandex RTB (Yandex Partner — partner.yandex.com) reklam yapılandırması
+/* Google AdSense reklam yapılandırması
  * + çerez izni durumu.
  *
  * NEDEN GUARD VAR: AdSense hesabı "geçersiz trafik" gerekçesiyle kalıcı
@@ -15,18 +15,23 @@
  * her yerleşimin kendi kimliğini kullanması önerilir.
  */
 
-/* ARALIK 2026 — Yandex kimlikleri BOŞALTILDI.
- * Sebep: Yandex RSYA siteyi dört kez reddetti, bloklar hiç dolmadı ve
- * ekranda yalnızca boş bir "Reklam" kutusu kalıyordu. Ezoic de başka bir
- * ağın kodunun sayfada kalmamasını istiyor.
- * GERİ ALMAK İÇİN: Yandex onay verirse aşağıdaki iki satıra
- * 'R-A-19980035-1' kimliğini geri yapıştırmak yeterli; başka değişiklik
- * gerekmiyor (Reklam.jsx ve statik sayfalar bu sabitlere bakıyor). */
+/* ARALIK 2026 — reklam ağı Google AdSense.
+ * Geçmiş: Yandex RSYA siteyi dört kez reddetti, Ezoic Incubator'a başvuruldu,
+ * 23 Aralık 2026'da AdSense hesabı yeniden açılınca ikisi de bırakıldı.
+ *
+ * AdSense yayıncı kimliği. AdSense panelinde sağ üstteki hesap bilgisinde
+ * "Yayıncı kimliği" olarak yazar. */
+export const ADSENSE_ISTEMCI = 'ca-pub-6166144150941943'
+
+/* Reklam birimi kimlikleri (AdSense panelinde Reklamlar > Reklam birimine göre
+ * bölümünden oluşturulur; her birimin "data-ad-slot" değeri 10 haneli bir
+ * sayıdır). Kimlik boşsa o yerleşimde hiçbir şey render edilmez — boşluk da
+ * kalmaz. Yeni birim açtıkça aşağıya yapıştırman yeterli. */
 export const REKLAM_BLOKLARI = {
-  anaSayfa: '', //                 (eski: R-A-19980035-1)
-  dersListesi: '', //              /dersler — ayrı blok açılınca doldur
-  sonuc: '', //                    quiz / deneme sonuç ekranı — ayrı blok
-  rehber: '', //                   (eski: R-A-19980035-1)
+  anaSayfa: '', //                 ana sayfa alt bölümü
+  dersListesi: '', //              /dersler
+  sonuc: '', //                    quiz / deneme sonuç ekranı
+  rehber: '', //                   statik SEO sayfaları
 }
 
 /** Reklam kodu yalnızca canlı sitede + production'da çalışır. */

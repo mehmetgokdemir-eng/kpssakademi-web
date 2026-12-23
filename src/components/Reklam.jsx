@@ -1,18 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { REKLAM_BLOKLARI, reklamAktif } from '../lib/reklam.js'
+import { REKLAM_BLOKLARI, ADSENSE_ISTEMCI, reklamAktif } from '../lib/reklam.js'
 import { cx } from '../lib/utils.js'
 
 /**
- * Tek bir Yandex RTB reklam alanı.
+ * Tek bir Google AdSense reklam alanı.
  *
- * - Reklam yalnızca canlı alan adında + production'da yüklenir (reklamAktif).
- * - İlgili yerleşimin blok kimliği tanımlı değilse hiçbir şey render edilmez.
+ * - Reklam yalnızca canlı alan adında + production derlemesinde yüklenir
+ *   (reklamAktif). localhost ve Vercel önizleme adresleri gösterim saydırmaz;
+ *   hesap bir kez "geçersiz trafik" yüzünden kapandığı için bu kural katı.
+ * - İlgili yerleşimin reklam birimi kimliği boşsa hiçbir şey render edilmez.
  * - Oyun / soru çözme / sınav / kart ekranlarında KULLANILMAZ.
- * - `data-ka-manuel` işareti korunur.
  *
- * Yandex kuyruk mantığı: window.yaContextCb bir dizidir; context.js yüklenince
- * kuyruktaki render çağrılarını işler. Betik henüz yüklenmemişse push zararsızca
- * bekler. Guard nedeniyle canlı-dışı ortamda hiç push yapılmaz.
+ * AdSense mantığı: sayfadaki her <ins class="adsbygoogle"> için bir kez
+ * adsbygoogle.push({}) çağrılır. İki kez çağrılırsa AdSense "already have ads
+ * in this tag" hatası verir, o yüzden basildi bayrağı var.
  */
 export default function Reklam({ yer = 'anaSayfa', className }) {
   const blok = REKLAM_BLOKLARI[yer]
@@ -23,16 +24,9 @@ export default function Reklam({ yer = 'anaSayfa', className }) {
     if (!blok || !aktif || basildi.current) return
     basildi.current = true
     try {
-      window.yaContextCb = window.yaContextCb || []
-      window.yaContextCb.push(() => {
-        try {
-          window.Ya.Context.AdvManager.render({ blockId: blok, renderTo: `yandex_rtb_${blok}` })
-        } catch {
-          /* betik hazır değil / engellenmiş — sessizce geç */
-        }
-      })
+      ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     } catch {
-      /* window yok — sessizce geç */
+      /* betik yüklenmemiş ya da engellenmiş — sessizce geç */
     }
   }, [blok, aktif])
 
@@ -41,7 +35,14 @@ export default function Reklam({ yer = 'anaSayfa', className }) {
   return (
     <div className={cx('my-4', className)} data-ka-manuel="1">
       <p className="mb-1 text-center text-[10px] font-semibold uppercase tracking-wider text-ink-400">Reklam</p>
-      <div id={`yandex_rtb_${blok}`} data-ka-manuel="1" />
+      <ins
+        className="adsbygoogle"
+        style={{ display: 'block' }}
+        data-ad-client={ADSENSE_ISTEMCI}
+        data-ad-slot={blok}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </div>
   )
 }

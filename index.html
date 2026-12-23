@@ -4,18 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- Ezoic — gizlilik (CMP) betikleri ÖNCE, sonra başlık betiği.
-         Sıra Ezoic'in şartı; data-cfasync="false" src'den ÖNCE gelmeli.
-         Koşulsuz yükleniyor: Ezoic reklamı yalnızca hesapta kayıtlı alan
-         adında sunar, bu yüzden localhost / önizleme gösterim saydırmaz. -->
-    <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
-    <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
-    <script async src="https://www.ezojs.com/ezoic/sa.min.js"></script>
-    <script>
-      window.ezstandalone = window.ezstandalone || {}
-      ezstandalone.cmd = ezstandalone.cmd || []
-    </script>
-    <script src="https://ezoicanalytics.com/analytics.js"></script>
+    <!-- {{ADSENSE}} — AdSense yükleyicisi BURAYA, derleme sırasında yazılır
+         (tools/seo-sayfa-uret.mjs). Geliştirme sunucusunda bu satır olduğu
+         gibi kalır, yani localhost'ta reklam betiği HİÇ yüklenmez. Hesap
+         Ağustos 2026'da "geçersiz trafik" gerekçesiyle kapandığı için
+         kuralımız bu: reklam kodu yalnızca derlenmiş canlı sitede. -->
     <meta name="theme-color" content="#12141f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <title>KPSS Akademi — Soru Bankası, Bilgi Kartları ve Denemeler</title>
@@ -53,19 +46,6 @@
             ad_user_data: 'granted',
             ad_personalization: 'granted',
           })
-        }
-      } catch (e) {}
-    </script>
-    <!-- Yandex RTB (ReklamStore) — reklam sistemi yalnızca canlı alan adında yüklenir.
-         Böylece geliştirme/önizleme trafiği reklam saydırmaz (geçersiz trafik koruması). -->
-    <script>
-      window.yaContextCb = window.yaContextCb || []
-      try {
-        if (location.hostname === 'kpssakademi.tr') {
-          var s = document.createElement('script')
-          s.src = 'https://yandex.ru/ads/system/context.js'
-          s.async = true
-          document.head.appendChild(s)
         }
       } catch (e) {}
     </script>

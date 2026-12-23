@@ -42,31 +42,27 @@ const escU = (s) => esc(s).replace(/«([^»]{1,80})»/g, '<u>$1</u>').replace(/[
 
 const GRUP_ADI = { gy: 'Genel Yetenek', gk: 'Genel Kültür', eb: 'Eğitim Bilimleri', ab: 'Alan Bilgisi' }
 
-// Statik sayfalarda gösterilecek Yandex RTB blok kimliği (src/lib/reklam.js → rehber).
-const REHBER_BLOK = (await readFile(join(KOK, 'src/lib/reklam.js'), 'utf8').catch(() => ''))
-  .match(/rehber:\s*'([^']*)'/)?.[1] || ''
+/* AdSense yayıncı kimliği ve statik sayfa reklam birimi, src/lib/reklam.js'ten
+   okunuyor — bu betik React kodunu import edemediği için elle eşlenmiyor. */
+const REKLAM_JS = await readFile(join(KOK, 'src/lib/reklam.js'), 'utf8').catch(() => '')
+const ADSENSE_ISTEMCI = REKLAM_JS.match(/ADSENSE_ISTEMCI\s*=\s*'([^']*)'/)?.[1] || ''
+const REHBER_BLOK = REKLAM_JS.match(/rehber:\s*'([^']*)'/)?.[1] || ''
 
-// Blok tanımlıysa Yandex RTB alanı yazılır; değilse sayfa reklamsız kalır (boşluk da olmaz).
-const REKLAM_ALANI = REHBER_BLOK
+/* AdSense yükleyicisi. Yalnızca DERLENMİŞ sayfalara yazılır; geliştirme
+   sunucusunda index.html'de {{ADSENSE}} yer tutucusu olduğu gibi kalır, yani
+   localhost'ta reklam betiği hiç yüklenmez (geçersiz trafik koruması). */
+const ADSENSE_BETIK = ADSENSE_ISTEMCI
+  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ISTEMCI}" crossorigin="anonymous"></script>`
+  : ''
+
+// Reklam birimi tanımlıysa alan yazılır; değilse sayfa reklamsız kalır (boşluk da olmaz).
+const REKLAM_ALANI = REHBER_BLOK && ADSENSE_ISTEMCI
   ? `<div style="margin:22px 0" data-ka-manuel="1">
 <p style="text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:0 0 4px">Reklam</p>
-<div id="yandex_rtb_${REHBER_BLOK}"></div>
-<script>window.yaContextCb=window.yaContextCb||[];window.yaContextCb.push(function(){try{Ya.Context.AdvManager.render({blockId:"${REHBER_BLOK}",renderTo:"yandex_rtb_${REHBER_BLOK}"})}catch(e){}})</script>
+<ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_ISTEMCI}" data-ad-slot="${REHBER_BLOK}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
 </div>`
   : ''
-
-// Yandex reklam sistemi yalnızca canlı alan adında yüklenir (geçersiz trafik koruması).
-const YANDEX_YUKLEYICI = REHBER_BLOK
-  ? `<script>window.yaContextCb=window.yaContextCb||[];try{if(location.hostname==='kpssakademi.tr'){var s=document.createElement('script');s.src='https://yandex.ru/ads/system/context.js';s.async=true;document.head.appendChild(s)}}catch(e){}</script>`
-  : ''
-
-/* Ezoic entegrasyon betikleri — her sayfanın head'ine, en üste.
-   Gizlilik (CMP) betikleri başlık betiğinden ÖNCE gelmek zorunda. */
-const EZOIC_BETIKLERI = `<script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
-<script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
-<script async src="https://www.ezojs.com/ezoic/sa.min.js"></script>
-<script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>
-<script src="https://ezoicanalytics.com/analytics.js"></script>`
 
 /* ── Ortak şablon ─────────────────────────────────────────── */
 function sayfa({ yol, baslik, aciklama, h1, icerik, jsonLd, guncelleme }) {
@@ -76,7 +72,7 @@ function sayfa({ yol, baslik, aciklama, h1, icerik, jsonLd, guncelleme }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${EZOIC_BETIKLERI}
+${ADSENSE_BETIK}
 <title>${esc(baslik)}</title>
 <meta name="description" content="${esc(aciklama)}">
 <link rel="canonical" href="${url}">
@@ -95,7 +91,6 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 try{if(localStorage.getItem('ka:reklam-onayi')==='izin'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'})}}catch(e){}
 </script>
-${YANDEX_YUKLEYICI}
 <style>
 :root{--mavi:#1f49f0;--metin:#1c2030;--soluk:#667492;--cizgi:#eceef2;--yuzey:#fff;--zemin:#f6f7f9}
 @media(prefers-color-scheme:dark){:root{--metin:#eceef2;--soluk:#8593ac;--cizgi:#2a2f3d;--yuzey:#1c2030;--zemin:#12141f}}
@@ -1426,6 +1421,8 @@ let html = await readFile(anaSayfa, 'utf8')
 /* index.html'deki meta açıklamalarda soru sayısı elle yazılmaz; {{SORU_SAYISI}}
    yer tutucusu bankadaki gerçek sayıyla değiştirilir. */
 html = html.replaceAll('{{SORU_SAYISI}}', TOPLAM_SORU_TR)
+/* AdSense yükleyicisi yalnızca derlenmiş sayfaya yazılır. */
+html = html.replace(/<!--\s*\{\{ADSENSE\}\}[\s\S]*?-->/, ADSENSE_BETIK)
 /* SPA kabuğunun DOKUNULMAMIŞ hâli — uygulama rotalarının ön-render'ı bundan
    türetiliyor (ana sayfanın ön içeriği bulaşmasın diye önce kopyalanıyor). */
 const kabukHtml = html
@@ -1574,7 +1571,7 @@ const UYGULAMA_ROTALARI = [
     h1: 'Gizlilik Politikası',
     govde: `<p>Çalışma verileriniz <b>yalnızca kendi tarayıcınızda</b> saklanır. Hesap açmanız gerekmez; çözdüğünüz sorular, notlarınız ve deneme sonuçlarınız bize gönderilmez.</p>
 <p><b>Cihazınızda saklananlar:</b> adınız, hedefleriniz, tema tercihiniz, çözüm geçmişiniz, yanlışlarınız, kayıtlı sorularınız, notlarınız, deneme sonuçlarınız ve oyun skorlarınız tarayıcının yerel depolamasında (localStorage) tutulur. Bu veriler cihazınızdan çıkmaz; Ayarlar &gt; Verilerim bölümünden dışa aktarabilir veya tamamen silebilirsiniz.</p>
-<p><b>Reklamlar ve çerezler:</b> site ücretsiz kalabilmek için <b>Ezoic Inc.</b> hizmetleri üzerinden reklam gösterebilir. Ezoic ve reklam ortakları, reklamları göstermek ve ölçmek için birinci ve üçüncü taraf çerezleriyle benzeri teknolojileri kullanabilir; bu kapsamda IP adresiniz, işletim sisteminiz, cihaz türünüz, dil tercihiniz, tarayıcı türünüz ve gezinme verileriniz işlenebilir. Çerezleri reddetmeniz reklamları kaldırmaz, yalnızca kişiselleştirmeyi durdurur. Ayrıntı: <a href="https://g.ezoic.net/privacy/kpssakademi.tr" rel="noopener">bu site için Ezoic gizlilik bildirimi</a>.</p>
+<p><b>Reklamlar ve çerezler:</b> site ücretsiz kalabilmek için <b>Google AdSense</b> üzerinden reklam gösterebilir. Üçüncü taraf sağlayıcı olarak Google, bu siteye yaptığınız önceki ziyaretlere dayanarak reklam gösterebilmek için çerez kullanır; bu kapsamda IP adresiniz, cihaz ve tarayıcı bilgileriniz, dil tercihiniz ve gezinme verileriniz işlenebilir. Kişiselleştirmeyi kapatmanız reklamları kaldırmaz, yalnızca hedeflemeyi durdurur. Ayrıntı: <a href="https://policies.google.com/technologies/ads" rel="noopener">Google'ın reklamcılıkta veri kullanımı</a>.</p>
 <p><b>Diğer üçüncü taraflar:</b> yazı tipleri Google Fonts üzerinden yüklenir. Ziyaret istatistikleri için Vercel Web Analytics kullanılır; bu araç çerez kullanmaz ve ziyaretçileri kişisel olarak tanımlamaz.</p>
 <p>Hizmet, sınav hazırlığı yapan yetişkinlere yöneliktir ve çocuklardan bilerek kişisel veri toplamaz. KVKK kapsamındaki talepleriniz için <a href="/iletisim">iletişim</a> sayfasına bakabilirsiniz.</p>`,
   },
