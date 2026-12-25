@@ -57,8 +57,8 @@ const ADSENSE_BETIK = ADSENSE_ISTEMCI
 
 // Reklam birimi tanımlıysa alan yazılır; değilse sayfa reklamsız kalır (boşluk da olmaz).
 const REKLAM_ALANI = REHBER_BLOK && ADSENSE_ISTEMCI
-  ? `<div style="margin:22px 0" data-ka-manuel="1">
-<p style="text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:0 0 4px">Reklam</p>
+  ? `<div class="ka-reklam" style="margin:22px 0" data-ka-manuel="1">
+<p class="ka-reklam-etiket" style="text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:0 0 4px">Reklam</p>
 <ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_ISTEMCI}" data-ad-slot="${REHBER_BLOK}" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
 </div>`
@@ -95,6 +95,10 @@ try{if(localStorage.getItem('ka:reklam-onayi')==='izin'){gtag('consent','update'
 :root{--mavi:#1f49f0;--metin:#1c2030;--soluk:#667492;--cizgi:#eceef2;--yuzey:#fff;--zemin:#f6f7f9}
 @media(prefers-color-scheme:dark){:root{--metin:#eceef2;--soluk:#8593ac;--cizgi:#2a2f3d;--yuzey:#1c2030;--zemin:#12141f}}
 *{box-sizing:border-box}
+/* "Reklam" etiketi yalnızca reklam dolunca görünsün; <ins> akışta kalmalı
+   (display:none verilen kapsayıcıda AdSense reklamı hiç doldurmaz). */
+.ka-reklam>.ka-reklam-etiket{display:none}
+.ka-reklam:has(ins[data-ad-status='filled'])>.ka-reklam-etiket{display:block}
 body{margin:0;background:var(--zemin);color:var(--metin);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .kap{max-width:820px;margin:0 auto;padding:0 20px 64px}
 header{border-bottom:1px solid var(--cizgi);background:var(--yuzey)}

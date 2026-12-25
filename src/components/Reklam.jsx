@@ -33,8 +33,10 @@ export default function Reklam({ yer = 'anaSayfa', className }) {
   if (!blok || !aktif) return null
 
   return (
-    <div className={cx('my-4', className)} data-ka-manuel="1">
-      <p className="mb-1 text-center text-[10px] font-semibold uppercase tracking-wider text-ink-400">Reklam</p>
+    <div className={cx('ka-reklam my-4', className)} data-ka-manuel="1">
+      <p className="ka-reklam-etiket mb-1 text-center text-[10px] font-semibold uppercase tracking-wider text-ink-400">
+        Reklam
+      </p>
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}

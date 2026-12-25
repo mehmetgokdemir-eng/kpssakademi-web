@@ -88,5 +88,18 @@
   }
 }
 
-/* AdSense reklam kodu kaldırıldı (onay/itiraz süreci). Reklamla ilgili
-   stiller de temizlendi. */
+/* ── Reklam alanı ────────────────────────────────────────────
+   "Reklam" etiketi yalnızca reklam GERÇEKTEN dolduğunda görünür.
+   AdSense, <ins> öğesine data-ad-status="filled" ya da "unfilled"
+   yazıyor; boş kalan birimde <ins> kendiliğinden sıfır yüksekliğe
+   iniyor, geriye tek başına duran bir "REKLAM" yazısı kalıyordu.
+
+   Etiketi gizliyoruz ama <ins>'i AKIŞTAN ÇIKARMIYORUZ: AdSense
+   reklamı yerleştirebilmek için kutunun genişliğini ölçmek zorunda,
+   display:none verilen bir kapsayıcıda reklam hiç dolmaz. */
+.ka-reklam > .ka-reklam-etiket {
+  display: none;
+}
+.ka-reklam:has(ins[data-ad-status='filled']) > .ka-reklam-etiket {
+  display: block;
+}
