@@ -28,11 +28,17 @@ export const ADSENSE_ISTEMCI = 'ca-pub-6166144150941943'
  * sayıdır). Kimlik boşsa o yerleşimde hiçbir şey render edilmez — boşluk da
  * kalmaz. Yeni birim açtıkça aşağıya yapıştırman yeterli. */
 export const REKLAM_BLOKLARI = {
-  anaSayfa: '', //                 ana sayfa alt bölümü
-  dersListesi: '', //              /dersler
-  sonuc: '', //                    quiz / deneme sonuç ekranı
-  rehber: '', //                   statik SEO sayfaları
+  anaSayfa: '8155676121', //       ana sayfa alt bölümü
+  dersListesi: '8155676121', //    /dersler
+  sonuc: '8155676121', //          quiz / deneme sonuç ekranı
+  rehber: '8155676121', //         statik SEO sayfaları
 }
+
+/* NOT: dördü de şimdilik aynı birim ("KPSS web genel", 8155676121). Aynı
+   birimi farklı SAYFALARDA kullanmak serbest; yasak olan, aynı sayfada iki
+   kez basmak — bu dört yerleşim hiçbir zaman aynı sayfada buluşmuyor.
+   Yerleşim bazlı rapor istenirse panelden ayrı birimler açılıp buraya tek tek
+   yazılır, başka değişiklik gerekmez. */
 
 /** Reklam kodu yalnızca canlı sitede + production'da çalışır. */
 export function reklamAktif() {
