@@ -33,12 +33,33 @@ export const REKLAM_BLOKLARI = {
   sonuc: '8155676121', //          quiz / deneme sonuç ekranı
   rehber: '8155676121', //         statik SEO sayfaları — içerik sonu (görüntülü)
   rehberYaziIci: '5929386893', //  statik SEO sayfaları — metnin ortası (yazı içi)
+  rehberYaziIci2: '4383682576', // statik SEO sayfaları — metnin dörtte üçü (yazı içi)
   rehberMultiplex: '7770538446', // statik SEO sayfaları — sayfa sonu (multiplex)
+  anaSayfaMultiplex: '7770538446', //    ana sayfanın en altı
+  dersListesiMultiplex: '7770538446', // /dersler en alt
+  sonucMultiplex: '7770538446', //       quiz / deneme sonuç ekranı, en alt
 }
 
-/* NOT: rehberYaziIci ve rehberMultiplex yalnızca statik SEO sayfalarında
-   kullanılıyor (tools/seo-sayfa-uret.mjs onları buradan okuyor). Uygulama
-   içindeki <Reklam> bileşeni şimdilik yalnızca görüntülü birim basıyor. */
+/* Yerleşimin reklam biçimi — AdSense'te birimin türü <ins> etiketinin
+   özelliklerini belirliyor:
+     'goruntulu' → data-ad-format="auto" (standart duyarlı birim)
+     'yaziIci'   → data-ad-layout="in-article" + data-ad-format="fluid"
+     'multiplex' → data-ad-format="autorelaxed" (ızgara içerik önerisi)
+   Burada yazmayan yerleşim 'goruntulu' sayılır. */
+export const REKLAM_BICIMLERI = {
+  rehberYaziIci: 'yaziIci',
+  rehberYaziIci2: 'yaziIci',
+  rehberMultiplex: 'multiplex',
+  anaSayfaMultiplex: 'multiplex',
+  dersListesiMultiplex: 'multiplex',
+  sonucMultiplex: 'multiplex',
+}
+
+/* NOT: rehber* yerleşimleri yalnızca statik SEO sayfalarında kullanılıyor
+   (tools/seo-sayfa-uret.mjs onları buradan okuyor); diğerleri uygulama
+   içindeki <Reklam> bileşeniyle basılıyor. Aynı birim farklı SAYFALARDA
+   kullanılabilir — yasak olan, aynı sayfada iki kez basmak; bu yüzden uzun
+   sayfalardaki ikinci yazı içi reklamı kendi birimini kullanıyor. */
 
 /* NOT: dördü de şimdilik aynı birim ("KPSS web genel", 8155676121). Aynı
    birimi farklı SAYFALARDA kullanmak serbest; yasak olan, aynı sayfada iki

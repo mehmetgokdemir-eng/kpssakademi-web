@@ -48,6 +48,7 @@ const REKLAM_JS = await readFile(join(KOK, 'src/lib/reklam.js'), 'utf8').catch((
 const ADSENSE_ISTEMCI = REKLAM_JS.match(/ADSENSE_ISTEMCI\s*=\s*'([^']*)'/)?.[1] || ''
 const REHBER_BLOK = REKLAM_JS.match(/rehber:\s*'([^']*)'/)?.[1] || ''
 const YAZI_ICI_BLOK = REKLAM_JS.match(/rehberYaziIci:\s*'([^']*)'/)?.[1] || ''
+const YAZI_ICI2_BLOK = REKLAM_JS.match(/rehberYaziIci2:\s*'([^']*)'/)?.[1] || ''
 const MULTIPLEX_BLOK = REKLAM_JS.match(/rehberMultiplex:\s*'([^']*)'/)?.[1] || ''
 
 /* AdSense yükleyicisi. Yalnızca DERLENMİŞ sayfalara yazılır; geliştirme
@@ -80,12 +81,14 @@ function reklamAlani(blok, insOzellik, disStil = 'margin:22px 0') {
    sayfanın en altında multiplex (ızgara içerik önerisi). */
 const REKLAM_ALANI = reklamAlani(REHBER_BLOK, 'style="display:block" data-ad-format="auto" data-full-width-responsive="true"')
 const YAZI_ICI_ALANI = reklamAlani(YAZI_ICI_BLOK, 'style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"', 'margin:26px 0')
+const YAZI_ICI2_ALANI = reklamAlani(YAZI_ICI2_BLOK, 'style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"', 'margin:26px 0')
 const MULTIPLEX_ALANI = reklamAlani(MULTIPLEX_BLOK, 'style="display:block" data-ad-format="autorelaxed"', 'margin:26px 0 0')
 
 /* Sayfanın görünen metin uzunluğu. Kısa sayfalara ek reklam konmuyor —
    içerik reklamdan az görünmesin. */
 const kelimeSay = (icerik) => icerik.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
 const UZUN_SAYFA = 500
+const COK_UZUN_SAYFA = 1500
 
 /* Multiplex yalnızca yeterince uzun sayfaların en altında. */
 const multiplexAlani = (icerik) => (kelimeSay(icerik) < UZUN_SAYFA ? '' : MULTIPLEX_ALANI)
@@ -96,7 +99,8 @@ const multiplexAlani = (icerik) => (kelimeSay(icerik) < UZUN_SAYFA ? '' : MULTIP
    sınır yoksa içerik olduğu gibi döner. */
 function yaziIciYerlestir(icerik) {
   if (!YAZI_ICI_ALANI) return icerik
-  if (kelimeSay(icerik) < UZUN_SAYFA) return icerik
+  const kelime = kelimeSay(icerik)
+  if (kelime < UZUN_SAYFA) return icerik
 
   /* Aday sınırlar: üst düzey blok etiketlerinin başlangıçları. Bölme
      noktasından önceki <div> açılış/kapanış sayısı eşit olmalı — değilse
@@ -112,17 +116,30 @@ function yaziIciYerlestir(icerik) {
   }
   const aralikta = (alt, ust) =>
     adaylar.filter((a) => a.yer > icerik.length * alt && a.yer < icerik.length * ust)
-  /* Önce metnin ortasına yakın bir sınır aranır. Sayfanın ortası tek parça bir
-     tablo ya da kutuysa orada sınır olmaz; o zaman daha geniş aralığa düşülür. */
-  const uygun = aralikta(0.3, 0.72).length ? aralikta(0.3, 0.72) : aralikta(0.15, 0.85)
-  if (!uygun.length) return icerik
+  /* Başlık sınırı varsa tercih edilir; reklam bölüm arasına düşer. */
+  const sec = (havuz, hedef) => {
+    if (!havuz.length) return null
+    const nokta = icerik.length * hedef
+    const h = havuz.some((a) => a.baslik) ? havuz.filter((a) => a.baslik) : havuz
+    return h.reduce((a, b) => (Math.abs(b.yer - nokta) < Math.abs(a.yer - nokta) ? b : a)).yer
+  }
 
-  /* Başlık sınırı varsa onu tercih et (reklam bölüm arasına düşer), yoksa
-     ortaya en yakın paragraf sınırını kullan. */
-  const orta = icerik.length / 2
-  const havuz = uygun.some((a) => a.baslik) ? uygun.filter((a) => a.baslik) : uygun
-  const yer = havuz.reduce((a, b) => (Math.abs(b.yer - orta) < Math.abs(a.yer - orta) ? b : a)).yer
-  return `${icerik.slice(0, yer)}${YAZI_ICI_ALANI}\n${icerik.slice(yer)}`
+  /* Birinci reklam metnin ortasına. Sayfanın ortası tek parça bir tablo ya da
+     kutuysa orada sınır olmaz; o zaman daha geniş aralığa düşülür. */
+  const birinci = sec(aralikta(0.3, 0.72).length ? aralikta(0.3, 0.72) : aralikta(0.15, 0.85), 0.5)
+  if (birinci == null) return icerik
+
+  /* İkinci reklam yalnızca çok uzun sayfalarda, metnin dörtte üçü civarında
+     ve birinciden en az %15 uzakta — iki reklam yan yana düşmesin. */
+  const ikinci =
+    YAZI_ICI2_ALANI && kelime >= COK_UZUN_SAYFA
+      ? sec(aralikta(0.72, 0.92).filter((a) => a.yer > birinci + icerik.length * 0.15), 0.78)
+      : null
+
+  /* Sondan başa ekleniyor ki önceki eklemeler konumları kaydırmasın. */
+  let cikti = icerik
+  if (ikinci != null) cikti = `${cikti.slice(0, ikinci)}${YAZI_ICI2_ALANI}\n${cikti.slice(ikinci)}`
+  return `${cikti.slice(0, birinci)}${YAZI_ICI_ALANI}\n${cikti.slice(birinci)}`
 }
 
 /* ── Ortak şablon ─────────────────────────────────────────── */

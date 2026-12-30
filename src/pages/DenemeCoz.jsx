@@ -282,6 +282,8 @@ export default function DenemeCoz() {
             Denemelere Dön
           </button>
         </div>
+
+        <Reklam yer="sonucMultiplex" />
       </div>
     )
   }

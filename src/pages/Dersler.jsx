@@ -71,6 +71,7 @@ export default function Dersler() {
         ))}
       </div>
       <Reklam yer="dersListesi" />
+      <Reklam yer="dersListesiMultiplex" />
     </>
   )
 }

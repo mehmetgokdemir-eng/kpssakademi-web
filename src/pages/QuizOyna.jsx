@@ -92,6 +92,7 @@ export default function QuizOyna() {
             Ayarlara Dön
           </button>
         </div>
+        <Reklam yer="sonucMultiplex" />
       </div>
     )
   }

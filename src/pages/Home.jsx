@@ -282,6 +282,7 @@ export default function Home() {
           Nasıl hazırlandı?
         </Link>
       </p>
+      <Reklam yer="anaSayfaMultiplex" />
     </div>
   )
 }
