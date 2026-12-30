@@ -31,8 +31,14 @@ export const REKLAM_BLOKLARI = {
   anaSayfa: '8155676121', //       ana sayfa alt bölümü
   dersListesi: '8155676121', //    /dersler
   sonuc: '8155676121', //          quiz / deneme sonuç ekranı
-  rehber: '8155676121', //         statik SEO sayfaları
+  rehber: '8155676121', //         statik SEO sayfaları — içerik sonu (görüntülü)
+  rehberYaziIci: '5929386893', //  statik SEO sayfaları — metnin ortası (yazı içi)
+  rehberMultiplex: '7770538446', // statik SEO sayfaları — sayfa sonu (multiplex)
 }
+
+/* NOT: rehberYaziIci ve rehberMultiplex yalnızca statik SEO sayfalarında
+   kullanılıyor (tools/seo-sayfa-uret.mjs onları buradan okuyor). Uygulama
+   içindeki <Reklam> bileşeni şimdilik yalnızca görüntülü birim basıyor. */
 
 /* NOT: dördü de şimdilik aynı birim ("KPSS web genel", 8155676121). Aynı
    birimi farklı SAYFALARDA kullanmak serbest; yasak olan, aynı sayfada iki
@@ -40,9 +46,13 @@ export const REKLAM_BLOKLARI = {
    Yerleşim bazlı rapor istenirse panelden ayrı birimler açılıp buraya tek tek
    yazılır, başka değişiklik gerekmez. */
 
-/** Reklam kodu yalnızca canlı sitede + production'da çalışır. */
+/** Reklam kodu yalnızca canlı sitede + production'da çalışır.
+ *  Ayrıca tarayıcıda "reklamsız" anahtarı varsa (adrese ?reklamsiz=1 eklenerek
+ *  bırakılır, ?reklamsiz=0 ile silinir) hiçbir reklam isteği yapılmaz —
+ *  yayıncının kendi cihazlarını gösterim dışında tutmak için. */
 export function reklamAktif() {
   try {
+    if (typeof window !== 'undefined' && window.__kaReklamsiz) return false
     return (
       import.meta.env.PROD &&
       typeof window !== 'undefined' &&
@@ -54,7 +64,7 @@ export function reklamAktif() {
 }
 
 /* ── Çerez izni durumu ──────────────────────────────────────
- * Yandex RTB kişiselleştirilmiş reklam için çerez kullanabilir; kullanıcı
+ * AdSense kişiselleştirilmiş reklam için çerez kullanabilir; kullanıcı
  * onayını burada saklıyoruz. CerezBildirimi ve Gizlilik sayfası buna bağlı. */
 
 const ONAY_ANAHTARI = 'ka:reklam-onayi' // 'izin' | 'kisisellestirmesiz' | null

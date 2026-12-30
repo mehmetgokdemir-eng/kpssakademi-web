@@ -47,22 +47,83 @@ const GRUP_ADI = { gy: 'Genel Yetenek', gk: 'Genel Kültür', eb: 'Eğitim Bilim
 const REKLAM_JS = await readFile(join(KOK, 'src/lib/reklam.js'), 'utf8').catch(() => '')
 const ADSENSE_ISTEMCI = REKLAM_JS.match(/ADSENSE_ISTEMCI\s*=\s*'([^']*)'/)?.[1] || ''
 const REHBER_BLOK = REKLAM_JS.match(/rehber:\s*'([^']*)'/)?.[1] || ''
+const YAZI_ICI_BLOK = REKLAM_JS.match(/rehberYaziIci:\s*'([^']*)'/)?.[1] || ''
+const MULTIPLEX_BLOK = REKLAM_JS.match(/rehberMultiplex:\s*'([^']*)'/)?.[1] || ''
 
 /* AdSense yükleyicisi. Yalnızca DERLENMİŞ sayfalara yazılır; geliştirme
    sunucusunda index.html'de {{ADSENSE}} yer tutucusu olduğu gibi kalır, yani
    localhost'ta reklam betiği hiç yüklenmez (geçersiz trafik koruması). */
+/* "Bu tarayicida reklam gosterme" anahtari. Adrese ?reklamsiz=1 eklenince
+   tarayiciya kalici bir isaret birakir; ?reklamsiz=0 isareti siler. Isaret
+   varsa window.__kaReklamsiz true olur ve hicbir reklam ISTEGI yapilmaz
+   (React tarafinda reklamAktif(), statik sayfalarda asagidaki push kapisi).
+   Yayincinin kendi cihazlarini gosterim disinda tutmak icin. */
+const REKLAMSIZ_BETIK = `<script>(function(){try{var A='ka:reklamsiz',q=window.location.search,v=null;if(q.indexOf('reklamsiz=')>-1){var p=q.replace('?','').split('&');for(var i=0;i<p.length;i++){var k=p[i].split('=');if(k[0]==='reklamsiz'){v=k[1]}}}if(v!==null){if(v==='0'){localStorage.removeItem(A)}else{localStorage.setItem(A,'1')}document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent=(v==='0')?'Bu tarayicida reklamlar yeniden acildi.':'Bu tarayicida reklamlar kapatildi.';b.setAttribute('style','position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99999;background:#111;color:#fff;padding:10px 18px;border-radius:999px;font:14px system-ui,-apple-system,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)');document.body.appendChild(b);setTimeout(function(){if(b.parentNode){b.parentNode.removeChild(b)}},4500)})}if(localStorage.getItem(A)==='1'){window.__kaReklamsiz=true}}catch(e){}})()</script>`
+
 const ADSENSE_BETIK = ADSENSE_ISTEMCI
-  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ISTEMCI}" crossorigin="anonymous"></script>`
+  ? `${REKLAMSIZ_BETIK}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ISTEMCI}" crossorigin="anonymous"></script>`
   : ''
 
-// Reklam birimi tanımlıysa alan yazılır; değilse sayfa reklamsız kalır (boşluk da olmaz).
-const REKLAM_ALANI = REHBER_BLOK && ADSENSE_ISTEMCI
-  ? `<div class="ka-reklam" style="margin:22px 0" data-ka-manuel="1">
+/* Ortak reklam alanı üreticisi. Birim kimliği boşsa hiçbir şey yazılmaz
+   (boşluk da kalmaz). İçindeki betik, tarayıcıda "reklam gösterme" anahtarı
+   varsa hiç istek yapmadan alanı gizliyor. */
+function reklamAlani(blok, insOzellik, disStil = 'margin:22px 0') {
+  if (!blok || !ADSENSE_ISTEMCI) return ''
+  return `<div class="ka-reklam" style="${disStil}" data-ka-manuel="1">
 <p class="ka-reklam-etiket" style="text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin:0 0 4px">Reklam</p>
-<ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_ISTEMCI}" data-ad-slot="${REHBER_BLOK}" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+<ins class="adsbygoogle" ${insOzellik} data-ad-client="${ADSENSE_ISTEMCI}" data-ad-slot="${blok}"></ins>
+<script>(function(){var s=document.currentScript;if(window.__kaReklamsiz){if(s&&s.parentNode){s.parentNode.style.display='none'}return}(adsbygoogle=window.adsbygoogle||[]).push({})})()</script>
 </div>`
-  : ''
+}
+
+/* Üç yerleşim: metnin ortasında yazı içi, içeriğin sonunda görüntülü,
+   sayfanın en altında multiplex (ızgara içerik önerisi). */
+const REKLAM_ALANI = reklamAlani(REHBER_BLOK, 'style="display:block" data-ad-format="auto" data-full-width-responsive="true"')
+const YAZI_ICI_ALANI = reklamAlani(YAZI_ICI_BLOK, 'style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"', 'margin:26px 0')
+const MULTIPLEX_ALANI = reklamAlani(MULTIPLEX_BLOK, 'style="display:block" data-ad-format="autorelaxed"', 'margin:26px 0 0')
+
+/* Sayfanın görünen metin uzunluğu. Kısa sayfalara ek reklam konmuyor —
+   içerik reklamdan az görünmesin. */
+const kelimeSay = (icerik) => icerik.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
+const UZUN_SAYFA = 500
+
+/* Multiplex yalnızca yeterince uzun sayfaların en altında. */
+const multiplexAlani = (icerik) => (kelimeSay(icerik) < UZUN_SAYFA ? '' : MULTIPLEX_ALANI)
+
+/* Yazı içi reklamı metnin ortasına yerleştirir. Yalnızca ÜST DÜZEY bir <h2>
+   sınırında böler — bölme noktasından önceki <div> açılış/kapanış sayısı eşit
+   olmalı, yoksa HTML bozulur. Sayfa kısaysa (700 kelimeden az) ya da uygun
+   sınır yoksa içerik olduğu gibi döner. */
+function yaziIciYerlestir(icerik) {
+  if (!YAZI_ICI_ALANI) return icerik
+  if (kelimeSay(icerik) < UZUN_SAYFA) return icerik
+
+  /* Aday sınırlar: üst düzey blok etiketlerinin başlangıçları. Bölme
+     noktasından önceki <div> açılış/kapanış sayısı eşit olmalı — değilse
+     nokta bir kutunun içindedir ve bölmek HTML'i bozar. */
+  const adaylar = []
+  const bul = /<(?:h2|h3|p|div|table|ul|ol)[\s>]/g
+  let eslesme
+  while ((eslesme = bul.exec(icerik)) !== null) {
+    const onceki = icerik.slice(0, eslesme.index)
+    const acik = (onceki.match(/<div\b/g) || []).length
+    const kapali = (onceki.match(/<\/div>/g) || []).length
+    if (acik === kapali) adaylar.push({ yer: eslesme.index, baslik: /^<h[23]/.test(eslesme[0]) })
+  }
+  const aralikta = (alt, ust) =>
+    adaylar.filter((a) => a.yer > icerik.length * alt && a.yer < icerik.length * ust)
+  /* Önce metnin ortasına yakın bir sınır aranır. Sayfanın ortası tek parça bir
+     tablo ya da kutuysa orada sınır olmaz; o zaman daha geniş aralığa düşülür. */
+  const uygun = aralikta(0.3, 0.72).length ? aralikta(0.3, 0.72) : aralikta(0.15, 0.85)
+  if (!uygun.length) return icerik
+
+  /* Başlık sınırı varsa onu tercih et (reklam bölüm arasına düşer), yoksa
+     ortaya en yakın paragraf sınırını kullan. */
+  const orta = icerik.length / 2
+  const havuz = uygun.some((a) => a.baslik) ? uygun.filter((a) => a.baslik) : uygun
+  const yer = havuz.reduce((a, b) => (Math.abs(b.yer - orta) < Math.abs(a.yer - orta) ? b : a)).yer
+  return `${icerik.slice(0, yer)}${YAZI_ICI_ALANI}\n${icerik.slice(yer)}`
+}
 
 /* ── Ortak şablon ─────────────────────────────────────────── */
 function sayfa({ yol, baslik, aciklama, h1, icerik, jsonLd, guncelleme }) {
@@ -144,13 +205,14 @@ footer a{color:var(--soluk)}
 <main class="kap">
 <h1>${esc(h1)}</h1>
 <p class="ozet">${esc(aciklama)}</p>
-${icerik}
+${yaziIciYerlestir(icerik)}
 ${REKLAM_ALANI}
 <div class="kart" style="text-align:center">
   <p style="margin:0 0 10px;font-weight:700">${TOPLAM_SORU_TR} soru, bilgi kartları, denemeler ve oyunlar — ücretsiz</p>
   <a class="cta" href="/">Uygulamayı Aç</a>
   <a class="cta ikincil" href="/denemeler">Deneme Çöz</a>
 </div>
+${multiplexAlani(icerik)}
 ${guncelleme ? `<p class="tarih">Son güncelleme: ${guncelleme}</p>` : ''}
 </main>
 <footer><div class="kap">
