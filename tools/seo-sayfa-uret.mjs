@@ -87,11 +87,12 @@ const MULTIPLEX_ALANI = reklamAlani(MULTIPLEX_BLOK, 'style="display:block" data-
 /* Sayfanın görünen metin uzunluğu. Kısa sayfalara ek reklam konmuyor —
    içerik reklamdan az görünmesin. */
 const kelimeSay = (icerik) => icerik.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
-const UZUN_SAYFA = 500
-const COK_UZUN_SAYFA = 1500
+const MULTIPLEX_ESIK = 500
+const UZUN_SAYFA = 900
+const COK_UZUN_SAYFA = 1800
 
 /* Multiplex yalnızca yeterince uzun sayfaların en altında. */
-const multiplexAlani = (icerik) => (kelimeSay(icerik) < UZUN_SAYFA ? '' : MULTIPLEX_ALANI)
+const multiplexAlani = (icerik) => (kelimeSay(icerik) < MULTIPLEX_ESIK ? '' : MULTIPLEX_ALANI)
 
 /* Yazı içi reklamı metnin ortasına yerleştirir. Yalnızca ÜST DÜZEY bir <h2>
    sınırında böler — bölme noktasından önceki <div> açılış/kapanış sayısı eşit
