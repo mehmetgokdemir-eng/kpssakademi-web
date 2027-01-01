@@ -258,10 +258,10 @@ export default function Home() {
     <div>
       <Karsilama />
       <GeriSayim />
-      {/* Geniş ekranda sağ yan şeritte duruyor (Layout). 1400 pikselin altında
-          şerit gizlendiği için kart buraya, sayfanın ÜST kısmına alınıyor;
-          daha önce sayfanın en altındaydı ve çoğu kullanıcı hiç görmüyordu. */}
-      <div className="mt-4 min-[1400px]:hidden">
+      {/* Her genişlikte sayfanın ÜST kısmında. Eskiden geniş ekranlarda sağ yan
+          şeritte duruyordu; o şerit AdSense yan reklam sütununa ayrıldığı için
+          kart buraya alındı. */}
+      <div className="mt-4">
         <AndroidYakinda />
       </div>
       <KocKarti />

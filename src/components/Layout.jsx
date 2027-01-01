@@ -5,7 +5,6 @@ import MusicPlayer from './MusicPlayer.jsx'
 import InstallPrompt from './InstallPrompt.jsx'
 import KurulumBolumu from './KurulumBolumu.jsx'
 import AltBilgi from './AltBilgi.jsx'
-import AndroidYakinda from './AndroidYakinda.jsx'
 import CerezBildirimi from './CerezBildirimi.jsx'
 import GuncellemeBildirimi from './GuncellemeBildirimi.jsx'
 import {
@@ -181,6 +180,7 @@ export default function Layout({ children }) {
             içerik arasında boş bir şerit kalıyor; kurulum kartı oraya oturuyor.
 
             Şeridin genişliği = (ekran − 240 kenar çubuğu − 768 içerik) / 2.
+            SAĞ şerit reklama ayrıldı; burada yalnızca SOL şerit var.
             Kart ancak bu şeride SIĞDIĞINDA gösterilmeli, yoksa içeriğin
             üstüne biner:
               1400 px → şerit 196 px → 192 px'lik kart sığar
@@ -194,14 +194,11 @@ export default function Layout({ children }) {
             </div>
           </div>
         )}
-        {/* Sağdaki simetrik şerit — mobil uygulama duyurusu. */}
-        {!tamEkran && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-48 px-2 min-[1400px]:block 2xl:w-60 2xl:px-4">
-            <div className="pointer-events-auto sticky top-6">
-              <AndroidYakinda />
-            </div>
-          </div>
-        )}
+        {/* Sağdaki şerit BİLEREK boş bırakıldı: AdSense'in yan reklam sütunu
+            ekranın sağ kenarına yapışıyor ve burada bir kart olursa üstüne
+            biniyordu. Mobil uygulama kartı artık ana sayfanın akışında.
+            Buraya yeni bir kart koyulacaksa önce panelden yan reklam sütunu
+            kapatılmalı. */}
         <main className={cx('mx-auto w-full max-w-3xl flex-1 px-4', tamEkran ? 'pb-6 pt-4' : 'pt-4')}>{children}</main>
         {!tamEkran && <AltBilgi />}
         {!tamEkran && <BottomNav />}
